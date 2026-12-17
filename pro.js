@@ -3,7 +3,7 @@
 // ---- settings: fill these in once the Gumroad product exists ----
 const CFG={
  productId:"",            // Gumroad product ID (Product → Content → License key → product_id)
- buyUrl:"",               // Gumroad product link, e.g. https://yourname.gumroad.com/l/natal-genome
+ buyUrl:"https://caquimbo.gumroad.com/l/natal-genome",
  priceNote:"Pay what you want",
 };
 const $=id=>document.getElementById(id);
@@ -55,7 +55,22 @@ function installHint(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||
  const d=document.createElement("div");d.id="ihint";d.innerHTML=`<span>Install Natal Genome: tap <b>Share</b> <span aria-hidden="true">⬆︎</span> then <b>Add to Home Screen</b>.</span><button aria-label="Dismiss">×</button>`;
  document.body.appendChild(d);d.querySelector("button").onclick=()=>{ls.set("ng_hint_closed","1");d.remove()}}
 
-window.NGPro={save,after:()=>{drawProfiles();applyLock()},isPro};
+
+// ---------- simplified app shell ----------
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function shell(S){const i=S.inp;const sm=$("shortmeta");if(sm){const t=S.noT?"time unknown":new Date(2000,0,1,i.h,i.mi).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});sm.textContent=`${i.d} ${MON[i.mo-1]} ${i.y} · ${t} · ${(i.place||"").split(",").slice(0,2).join(",")}`}
+ const bp=$("birthpanel");if(bp&&!bp.dataset.w){bp.dataset.w=1;const h2=bp.querySelector("h2");h2.outerHTML=`<div class="bpt"><h2 style="margin:0">Birth data</h2><button type="button" class="btn ghost" id="bpedit" style="padding:6px 12px">Edit</button></div>`;
+  $("bpedit").onclick=()=>{bp.classList.toggle("collapsed");$("bpedit").textContent=bp.classList.contains("collapsed")?"Edit":"Hide"}}
+ document.body.classList.add("has-chart");if(bp){bp.classList.add("collapsed");const e=$("bpedit");if(e)e.textContent="Edit"}
+ markMore()}
+function markMore(){const v=(location.hash||"").slice(1);document.body.dataset.view=v||"daily";const m=document.querySelector("#nav a.more");if(m)m.classList.toggle("on",["placements","aspects","timing"].includes(v))}
+window.addEventListener("hashchange",markMore);
+document.addEventListener("click",e=>{if(e.target.closest("#nav a,[data-go]"))setTimeout(markMore,0);if(e.target.closest("#nav a.more")){e.stopPropagation();e.preventDefault();
+ const it=[["placements","☰","Placements","Every planet, sign, house and dignity"],["aspects","△","Aspects","How your planets talk to each other"],["timing","⏱","Timing","Transits, progressions and life cycles"]];
+ window.NGSoul.open("MORE","More","#c3cbe0",`<div class="mlist">${it.map(([v,g,t,d])=>`<button class="mli" data-go="${v}"><b>${g}</b><span>${t}<i>${d}</i></span></button>`).join("")}<button class="mli" data-go="edit"><b>✎</b><span>Edit birth data<i>Change the name, date, time or place</i></span></button><a class="mli" href="guide.html"><b>?</b><span>Beginner's guide<i>New to astrology? Start here</i></span></a>${isPro()?"":`<button class="mli" data-unlock><b>✦</b><span>Unlock full version<i>Soul, Timing, Numbers, any date</i></span></button>`}</div>`);return}
+ const g=e.target.closest("[data-go]");if(g){const v=g.dataset.go;document.getElementById("ngdx").click();if(v=="edit"){const bp=$("birthpanel");bp.classList.remove("collapsed");$("bpedit").textContent="Hide";window.scrollTo({top:0,behavior:"smooth"})}else window.NG.go(v)}},true);
+
+let first=true;window.NGPro={save,after:S=>{drawProfiles();applyLock();shell(S)},isPro};
 drawProfiles();applyLock();installHint();
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

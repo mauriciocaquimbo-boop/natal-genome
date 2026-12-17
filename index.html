@@ -54,6 +54,23 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .ng-free #v-soul > :not(.pw),.ng-free #v-timing > :not(.pw),.ng-free #v-numerology > :not(.pw){display:none!important}
 .ng-free #dprev,.ng-free #dnext{opacity:.4}
 #ihint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;background:#1b2338;border:1px solid #ffd16666;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;color:#e6ebf5;font-size:14px;box-shadow:0 10px 30px #000a}#ihint button{all:unset;cursor:pointer;font-size:22px;color:#c3cbe0;padding:0 6px;min-width:32px;text-align:center}
+nav#nav a b{font-weight:400;margin-right:6px}nav#nav a.more{display:none}#shortmeta{display:none}
+#birthpanel.collapsed form{display:none}#birthpanel.collapsed h2{margin:0}.bpt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:700px){
+ input,select,textarea{font-size:16px!important}
+ #apphead .sub{display:none}#apphead{margin-bottom:8px}#apphead h1{font-size:20px}
+ #title{font-size:21px!important;line-height:1.2}#meta,#asof{display:none}#shortmeta{display:block;font-size:12.5px;letter-spacing:.3px}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#0b0f18f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #1f2738;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav#nav a{display:flex;flex-direction:column;align-items:center;gap:2px;border:0!important;background:none!important;padding:6px 0;font:600 10.5px 'Space Grotesk',sans-serif;color:var(--dim);border-radius:10px;min-height:44px;justify-content:center}
+ nav#nav a b{margin:0;font-size:19px;line-height:1}nav#nav a.on{color:var(--gold)!important}nav#nav a.sec{display:none}nav#nav a.more{display:flex}
+ #ihint{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #ngdrawer{height:82dvh;max-height:82vh}
+ .panel{padding:14px}
+ .has-chart #apphead,.has-chart #birthpanel.collapsed{display:none}
+ body:not([data-view=chart]) #kpis{display:none}
+}
+.mlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}.mli{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0d121d;cursor:pointer;color:#e6ebf5;font-family:inherit;text-decoration:none}.mli b{font-size:20px;width:26px;text-align:center;color:var(--gold);font-weight:400}.mli span{display:flex;flex-direction:column;font-weight:600;font-size:15px}.mli i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:2px}.mli:hover,.mli:focus-visible{border-color:var(--gold)}
 .view{display:none}.view.on{display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}@media(max-width:1000px){.grid{grid-template-columns:1fr}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -94,11 +111,11 @@ label{display:block;font:10.5px 'JetBrains Mono',monospace;color:var(--dim);lett
 #empty{text-align:center;padding:60px 20px}#empty .glyph{font-size:64px;color:var(--gold);opacity:.6}
 .loading{opacity:.5;pointer-events:none}
 </style></head><body><div class="wrap">
-<header><div><h1>Natal <span>Genome</span></h1><div class="sub">BIRTH CHART GENERATOR · SWISS-EPHEMERIS-ACCURATE · ASTROLOGY + NUMEROLOGY</div></div>
+<header id="apphead"><div><h1>Natal <span>Genome</span></h1><div class="sub">BIRTH CHART GENERATOR · SWISS-EPHEMERIS-ACCURATE · ASTROLOGY + NUMEROLOGY</div></div>
 <div class="sub">New to astrology? <a href="guide.html">Read the beginner's guide →</a></div></header>
 
 <div id="profiles" class="profiles"></div>
-<div class="panel" style="margin-bottom:16px"><h2>Birth data</h2>
+<div class="panel" id="birthpanel" style="margin-bottom:16px"><h2>Birth data</h2>
 <form id="f" autocomplete="off"><div class="form">
  <div><label>NAME (FOR NUMEROLOGY)</label><input id="iname" placeholder="Full birth name"></div>
  <div><label>BIRTH DATE</label><input id="idate" type="date" required min="1900-01-01" max="2099-12-31"></div>
@@ -113,8 +130,8 @@ label{display:block;font:10.5px 'JetBrains Mono',monospace;color:var(--dim);lett
 <div id="empty" class="panel"><div class="glyph">☉ ☽ ↑</div><h2 style="margin-top:12px">Enter a birth date, time and place to sequence a chart</h2><div class="sub">Everything is calculated in your browser. Nothing you type is sent anywhere.</div><div style="margin-top:16px"><button class="btn ghost" id="sample">Try a sample chart</button></div></div>
 
 <div id="out" hidden>
-<header style="margin-bottom:10px"><div><h1 id="title"></h1><div class="sub" id="meta"></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div id="probadge"></div><div class="sub" id="asof"></div></div></header>
-<nav id="nav"><a data-v="daily">☀ Daily</a><a data-v="chart">◎ Chart</a><a data-v="soul">✦ Soul</a><a data-v="placements">☰ Placements</a><a data-v="aspects">△ Aspects</a><a data-v="timing">⏱ Timing</a><a data-v="numerology"># Numerology</a></nav>
+<header style="margin-bottom:10px"><div><h1 id="title"></h1><div class="sub" id="meta"></div><div class="sub" id="shortmeta"></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div id="probadge"></div><div class="sub" id="asof"></div></div></header>
+<nav id="nav"><a data-v="daily"><b>☀</b><span>Today</span></a><a data-v="chart"><b>◎</b><span>Chart</span></a><a data-v="soul"><b>✦</b><span>Soul</span></a><a data-v="placements" class="sec"><b>☰</b><span>Placements</span></a><a data-v="aspects" class="sec"><b>△</b><span>Aspects</span></a><a data-v="timing" class="sec"><b>⏱</b><span>Timing</span></a><a data-v="numerology"><b>#</b><span>Numbers</span></a><a data-more class="more"><b>⋯</b><span>More</span></a></nav>
 <div class="kpis" id="kpis"></div>
 
 <section class="view" id="v-daily">

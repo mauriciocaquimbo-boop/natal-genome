@@ -90,7 +90,7 @@ function build(inp){
  S.num=numerology(inp);
  S.sigs=signatures();
  $("empty").hidden=true;$("out").hidden=false;
- renderAll();go(location.hash.slice(1)||"chart");
+ renderAll();go(location.hash.slice(1)||"daily");
  $("out").scrollIntoView({behavior:"smooth",block:"start"});
  setTimeout(()=>{try{S.cycles=lifeCycles();drawTimeline()}catch(e){console.error(e)}try{drawEclipses()}catch(e){console.error(e)}},30);
 }
